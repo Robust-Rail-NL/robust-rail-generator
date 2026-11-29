@@ -58,7 +58,4 @@ jobs:
     # regenerates them, so they can silently rot out of sync with the
     # generator (this happened for months before it was caught by hand).
     - name: Check the example output matches the generator
-      run: |
-        uv run --frozen python scripts/regenerate_examples.py
-        git diff --exit-code data/ \
-          || { echo "::error::data/ example output is stale — run 'python scripts/regenerate_examples.py' and commit the result"; exit 1; }
+      run: scripts/check_example_output.sh
