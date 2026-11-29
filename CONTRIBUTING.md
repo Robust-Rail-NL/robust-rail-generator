@@ -13,6 +13,13 @@ guard is shared with the sibling repos, whose copies
 `robust-rail-general/scripts/check_push_script_sync.py` checks for drift.
 Like any hook, `--no-verify` skips it — it is a backstop, not a guarantee.
 
+Another hook, `scripts/check_example_output.sh`, runs when a commit touches
+`src/` or `data/`: the example output under `data/` is generated and checked
+in, and CI's "Example output freshness" step fails when it is stale. If the
+hook fails, it has already regenerated the files (`uv run python
+scripts/regenerate_examples.py` does the same by hand); stage them and commit
+again.
+
 ## Image channels: `stable` and `edge`
 
 The generator image is published under two channels:

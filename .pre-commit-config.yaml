@@ -27,3 +27,14 @@ repos:
     -   id: ruff-format
     -   id: ruff-check
         args: [--fix]
+
+# The example output under data/ is generated and checked in; CI fails when it
+# no longer matches the generator, so check it here too (about a second).
+-   repo: local
+    hooks:
+    -   id: example-output-fresh
+        name: check the example output under data/ is current
+        entry: scripts/check_example_output.sh
+        language: script
+        files: ^(src/|data/|scripts/regenerate_examples\.py$)
+        pass_filenames: false
